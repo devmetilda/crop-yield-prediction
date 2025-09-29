@@ -1,0 +1,31 @@
+"""
+DEPRECATED: This file has been replaced by the production ML pipeline
+============================================================
+
+⚠️ WARNING: This script has critical issues:
+1. No proper train/test split validation
+2. Evaluates on training data (data leakage)
+3. Insufficient missing data handling
+4. No cross-validation
+5. No hyperparameter tuning
+
+Please use main_pipeline.py instead for production-ready training.
+
+This file is kept for reference only.
+"""
+
+print("=" * 60)
+print("⚠️ DEPRECATED TRAINING SCRIPT")
+print("=" * 60)
+print("This script has been deprecated due to critical issues:")
+print("1. Data leakage (evaluating on training data)")
+print("2. No proper validation splits")
+print("3. Insufficient missing data handling")
+print("4. No cross-validation or hyperparameter tuning")
+print("")
+print("Please use the new production pipeline instead:")
+print("python main_pipeline.py")
+print("=" * 60)
+
+import sys
+sys.exit(1)

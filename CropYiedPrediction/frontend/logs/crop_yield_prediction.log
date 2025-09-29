@@ -1,0 +1,44 @@
+2025-08-26 12:43:36,480 - config - INFO - Configuration initialized successfully
+2025-08-26 12:43:36,483 - config - ERROR - Failed to load model artifacts: Model not found at models\best_model.pkl
+2025-08-26 12:43:36,531 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.24.47.148:5000
+2025-08-26 12:43:36,531 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-26 12:43:36,532 - werkzeug - INFO -  * Restarting with stat
+2025-08-26 12:43:37,102 - config - INFO - Configuration initialized successfully
+2025-08-26 12:43:37,103 - config - ERROR - Failed to load model artifacts: Model not found at models\best_model.pkl
+2025-08-26 12:43:37,116 - werkzeug - WARNING -  * Debugger is active!
+2025-08-26 12:43:37,121 - werkzeug - INFO -  * Debugger PIN: 131-148-844
+2025-08-26 12:43:41,241 - werkzeug - INFO - 127.0.0.1 - - [26/Aug/2025 12:43:41] "GET / HTTP/1.1" 200 -
+2025-08-26 12:43:41,271 - werkzeug - INFO - 127.0.0.1 - - [26/Aug/2025 12:43:41] "GET /styles.css HTTP/1.1" 200 -
+2025-08-26 12:43:41,275 - werkzeug - INFO - 127.0.0.1 - - [26/Aug/2025 12:43:41] "[33mGET /plots/comprehensive_evaluation_dashboard.png HTTP/1.1[0m" 404 -
+2025-08-26 12:43:41,588 - werkzeug - INFO - 127.0.0.1 - - [26/Aug/2025 12:43:41] "GET /script.js HTTP/1.1" 200 -
+2025-08-26 12:43:41,589 - werkzeug - INFO - 127.0.0.1 - - [26/Aug/2025 12:43:41] "[33mGET /plots/production_monitoring_dashboard.png HTTP/1.1[0m" 404 -
+2025-08-26 12:43:41,608 - werkzeug - INFO - 127.0.0.1 - - [26/Aug/2025 12:43:41] "[33mGET /plots/data_quality_dashboard.png HTTP/1.1[0m" 404 -
+2025-08-26 12:43:41,624 - werkzeug - INFO - 127.0.0.1 - - [26/Aug/2025 12:43:41] "[33mGET /plots/feature_analysis_dashboard.png HTTP/1.1[0m" 404 -
+2025-08-26 12:43:42,125 - werkzeug - INFO - 127.0.0.1 - - [26/Aug/2025 12:43:42] "GET /api/crops HTTP/1.1" 200 -
+2025-08-26 12:43:42,848 - werkzeug - INFO - 127.0.0.1 - - [26/Aug/2025 12:43:42] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-08-26 12:44:03,533 - werkzeug - INFO - 127.0.0.1 - - [26/Aug/2025 12:44:03] "[35m[1mPOST /api/predict HTTP/1.1[0m" 503 -
+2025-09-11 16:26:16,970 - config - INFO - Configuration initialized successfully
+2025-09-11 16:26:16,978 - config - ERROR - Failed to load model artifacts: Model not found at models\best_model.pkl
+2025-09-11 16:26:17,113 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.248.173.148:5000
+2025-09-11 16:26:17,113 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-11 16:26:17,119 - werkzeug - INFO -  * Restarting with stat
+2025-09-11 16:26:17,740 - config - INFO - Configuration initialized successfully
+2025-09-11 16:26:17,740 - config - ERROR - Failed to load model artifacts: Model not found at models\best_model.pkl
+2025-09-11 16:26:17,750 - werkzeug - WARNING -  * Debugger is active!
+2025-09-11 16:26:17,761 - werkzeug - INFO -  * Debugger PIN: 131-148-844
+2025-09-11 16:26:23,054 - werkzeug - INFO - 127.0.0.1 - - [11/Sep/2025 16:26:23] "GET / HTTP/1.1" 200 -
+2025-09-11 16:26:23,381 - werkzeug - INFO - 127.0.0.1 - - [11/Sep/2025 16:26:23] "GET /styles.css HTTP/1.1" 200 -
+2025-09-11 16:26:23,382 - werkzeug - INFO - 127.0.0.1 - - [11/Sep/2025 16:26:23] "[33mGET /plots/comprehensive_evaluation_dashboard.png HTTP/1.1[0m" 404 -
+2025-09-11 16:26:23,388 - werkzeug - INFO - 127.0.0.1 - - [11/Sep/2025 16:26:23] "[33mGET /plots/feature_analysis_dashboard.png HTTP/1.1[0m" 404 -
+2025-09-11 16:26:23,442 - werkzeug - INFO - 127.0.0.1 - - [11/Sep/2025 16:26:23] "GET /script.js HTTP/1.1" 200 -
+2025-09-11 16:26:23,442 - werkzeug - INFO - 127.0.0.1 - - [11/Sep/2025 16:26:23] "[33mGET /plots/production_monitoring_dashboard.png HTTP/1.1[0m" 404 -
+2025-09-11 16:26:23,443 - werkzeug - INFO - 127.0.0.1 - - [11/Sep/2025 16:26:23] "[33mGET /plots/data_quality_dashboard.png HTTP/1.1[0m" 404 -
+2025-09-11 16:26:23,808 - werkzeug - INFO - 127.0.0.1 - - [11/Sep/2025 16:26:23] "GET /api/crops HTTP/1.1" 200 -
+2025-09-11 16:26:24,072 - werkzeug - INFO - 127.0.0.1 - - [11/Sep/2025 16:26:24] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-09-11 16:26:42,766 - werkzeug - INFO - 127.0.0.1 - - [11/Sep/2025 16:26:42] "[35m[1mPOST /api/predict HTTP/1.1[0m" 503 -

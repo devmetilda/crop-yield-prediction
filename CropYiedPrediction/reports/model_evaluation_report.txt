@@ -1,0 +1,64 @@
+CROP YIELD PREDICTION MODEL - EVALUATION REPORT
+============================================================
+
+DATA SUMMARY
+---------------
+Training samples: 165
+Validation samples: 55
+Test samples: 55
+Features: 4
+
+CROSS-VALIDATION RESULTS
+------------------------------
+random_forest:
+  CV R² Score: 0.9145 (±0.0832)
+  Validation R²: 0.9786
+  Validation MAE: 11.0140
+
+gradient_boosting:
+  CV R² Score: 0.9419 (±0.0644)
+  Validation R²: 0.9910
+  Validation MAE: 8.8694
+
+extra_trees:
+  CV R² Score: 0.9377 (±0.0725)
+  Validation R²: 0.9910
+  Validation MAE: 8.0651
+
+xgboost:
+  CV R² Score: 0.7532 (±0.3451)
+  Validation R²: 0.9930
+  Validation MAE: 7.8027
+
+ridge:
+  CV R² Score: 0.9570 (±0.0516)
+  Validation R²: 0.9822
+  Validation MAE: 9.3417
+
+lasso:
+  CV R² Score: 0.9579 (±0.0503)
+  Validation R²: 0.9828
+  Validation MAE: 9.2322
+
+FINAL TEST RESULTS (UNSEEN DATA)
+-----------------------------------
+MAE: 7.7245
+MSE: 110.7166
+RMSE: 10.5222
+R2: 0.9944
+MAPE: 5.5466
+
+FEATURE IMPORTANCE ANALYSIS
+------------------------------
+Production: 1.9849
+Area: 0.0822
+Crop_Encoded: 0.0009
+Year: 0.0002
+
+MODEL VALIDATION
+--------------------
+R² Score Assessment: EXCELLENT (but check for overfitting)
+MAE Assessment: EXCELLENT
+
+WARNING: Suspiciously high R² score (>0.99)
+   Check for data leakage or target variable calculation errors

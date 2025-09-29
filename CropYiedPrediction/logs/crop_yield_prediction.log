@@ -1,0 +1,306 @@
+2025-08-26 12:12:37,860 - config - INFO - Configuration initialized successfully
+2025-08-26 12:13:07,720 - config - INFO - Configuration initialized successfully
+2025-08-26 12:13:09,869 - config - INFO - Validating environment...
+2025-08-26 12:13:09,871 - config - ERROR - Missing required packages: ['scikit-learn']
+2025-08-26 12:13:40,118 - config - INFO - Configuration initialized successfully
+2025-08-26 12:13:42,497 - config - INFO - Validating environment...
+2025-08-26 12:13:42,501 - config - INFO - ============================================================
+2025-08-26 12:13:42,502 - config - INFO - STARTING CROP YIELD PREDICTION PIPELINE
+2025-08-26 12:13:42,502 - config - INFO - ============================================================
+2025-08-26 12:13:42,502 - config - INFO - Starting full ML pipeline execution...
+2025-08-26 12:13:42,502 - config - INFO - Loading and validating dataset...
+2025-08-26 12:13:42,515 - config - INFO - Loaded dataset with shape: (4547, 6)
+2025-08-26 12:13:42,516 - config - INFO - Starting comprehensive data validation...
+2025-08-26 12:13:42,517 - config - INFO - Dataset shape: (4547, 6)
+2025-08-26 12:13:42,521 - config - INFO - Memory usage: 1.09 MB
+2025-08-26 12:13:42,575 - config - INFO - Missing data analysis: 8544 total missing values
+2025-08-26 12:13:42,575 - config - WARNING - Columns with high missing data: ['Area', 'Yield']
+2025-08-26 12:13:42,610 - config - INFO - Data validation complete. Quality score: 0.90
+2025-08-26 12:13:42,612 - config - INFO - Validation report saved to reports/data_validation_report.txt
+2025-08-26 12:14:37,574 - config - INFO - Data quality dashboard saved
+2025-08-26 12:14:37,575 - config - INFO - Starting advanced data preprocessing...
+2025-08-26 12:14:38,150 - config - INFO - Applied crop-specific median imputation for Yield
+2025-08-26 12:14:38,605 - config - WARNING - Dropped 4272 rows with missing yield values
+2025-08-26 12:14:38,605 - config - WARNING - This represents 93.95% of the dataset
+2025-08-26 12:14:38,611 - config - INFO - Preprocessing complete. Final dataset shape: (275, 4)
+2025-08-26 12:14:38,612 - config - INFO - Creating train/validation/test splits...
+2025-08-26 12:14:38,632 - config - INFO - Train set: 165 samples
+2025-08-26 12:14:38,632 - config - INFO - Validation set: 55 samples
+2025-08-26 12:14:38,633 - config - INFO - Test set: 55 samples
+2025-08-26 12:14:38,646 - config - INFO - Starting model training and evaluation...
+2025-08-26 12:14:38,648 - config - INFO - Training random_forest...
+2025-08-26 12:14:38,723 - config - ERROR - Pipeline failed: Supported target types are: ('binary', 'multiclass'). Got 'continuous' instead.
+2025-08-26 12:14:38,724 - config - ERROR - Pipeline execution failed: Supported target types are: ('binary', 'multiclass'). Got 'continuous' instead.
+2025-08-26 12:14:38,737 - config - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\sudha\OneDrive\Desktop\CropYiedPrediction\main_pipeline.py", line 37, in main
+    results = pipeline.run_full_pipeline()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sudha\OneDrive\Desktop\CropYiedPrediction\ml_pipeline.py", line 354, in run_full_pipeline
+    model_results = self.train_and_evaluate_models()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sudha\OneDrive\Desktop\CropYiedPrediction\ml_pipeline.py", line 199, in train_and_evaluate_models
+    cv_scores = cross_val_score(
+                ^^^^^^^^^^^^^^^^
+  File "C:\Users\sudha\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sudha\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\model_selection\_validation.py", line 677, in cross_val_score
+    cv_results = cross_validate(
+                 ^^^^^^^^^^^^^^^
+  File "C:\Users\sudha\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sudha\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\model_selection\_validation.py", line 399, in cross_validate
+    results = parallel(
+              ^^^^^^^^^
+  File "C:\Users\sudha\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\parallel.py", line 82, in __call__
+    return super().__call__(iterable_with_config_and_warning_filters)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sudha\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\joblib\parallel.py", line 2072, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File "C:\Users\sudha\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\joblib\parallel.py", line 1682, in _get_outputs
+    yield from self._retrieve()
+  File "C:\Users\sudha\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\joblib\parallel.py", line 1784, in _retrieve
+    self._raise_error_fast()
+  File "C:\Users\sudha\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\joblib\parallel.py", line 1859, in _raise_error_fast
+    error_job.get_result(self.timeout)
+  File "C:\Users\sudha\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\joblib\parallel.py", line 758, in get_result
+    return self._return_or_raise()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sudha\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\joblib\parallel.py", line 773, in _return_or_raise
+    raise self._result
+  File "C:\Users\sudha\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\joblib\parallel.py", line 1493, in dispatch_one_batch
+    islice = list(itertools.islice(iterator, big_batch_size))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sudha\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\parallel.py", line 80, in <genexpr>
+    for delayed_func, args, kwargs in iterable
+                                      ^^^^^^^^
+  File "C:\Users\sudha\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\model_selection\_validation.py", line 416, in <genexpr>
+    for train, test in indices
+                       ^^^^^^^
+  File "C:\Users\sudha\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\model_selection\_split.py", line 411, in split
+    for train, test in super().split(X, y, groups):
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sudha\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\model_selection\_split.py", line 142, in split
+    for test_index in self._iter_test_masks(X, y, groups):
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sudha\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\model_selection\_split.py", line 844, in _iter_test_masks
+    test_folds = self._make_test_folds(X, y)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sudha\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\model_selection\_split.py", line 787, in _make_test_folds
+    raise ValueError(
+ValueError: Supported target types are: ('binary', 'multiclass'). Got 'continuous' instead.
+
+2025-08-26 12:15:17,412 - config - INFO - Configuration initialized successfully
+2025-08-26 12:15:20,048 - config - INFO - Validating environment...
+2025-08-26 12:15:20,052 - config - INFO - ============================================================
+2025-08-26 12:15:20,053 - config - INFO - STARTING CROP YIELD PREDICTION PIPELINE
+2025-08-26 12:15:20,053 - config - INFO - ============================================================
+2025-08-26 12:15:20,053 - config - INFO - Starting full ML pipeline execution...
+2025-08-26 12:15:20,054 - config - INFO - Loading and validating dataset...
+2025-08-26 12:15:20,068 - config - INFO - Loaded dataset with shape: (4547, 6)
+2025-08-26 12:15:20,068 - config - INFO - Starting comprehensive data validation...
+2025-08-26 12:15:20,068 - config - INFO - Dataset shape: (4547, 6)
+2025-08-26 12:15:20,072 - config - INFO - Memory usage: 1.09 MB
+2025-08-26 12:15:20,109 - config - INFO - Missing data analysis: 8544 total missing values
+2025-08-26 12:15:20,109 - config - WARNING - Columns with high missing data: ['Area', 'Yield']
+2025-08-26 12:15:20,136 - config - INFO - Data validation complete. Quality score: 0.90
+2025-08-26 12:15:20,137 - config - INFO - Validation report saved to reports/data_validation_report.txt
+2025-08-26 12:15:27,049 - config - INFO - Data quality dashboard saved
+2025-08-26 12:15:27,049 - config - INFO - Starting advanced data preprocessing...
+2025-08-26 12:15:27,277 - config - INFO - Applied crop-specific median imputation for Yield
+2025-08-26 12:15:27,504 - config - WARNING - Dropped 4272 rows with missing yield values
+2025-08-26 12:15:27,505 - config - WARNING - This represents 93.95% of the dataset
+2025-08-26 12:15:27,508 - config - INFO - Preprocessing complete. Final dataset shape: (275, 4)
+2025-08-26 12:15:27,509 - config - INFO - Creating train/validation/test splits...
+2025-08-26 12:15:27,516 - config - INFO - Train set: 165 samples
+2025-08-26 12:15:27,516 - config - INFO - Validation set: 55 samples
+2025-08-26 12:15:27,517 - config - INFO - Test set: 55 samples
+2025-08-26 12:15:27,522 - config - INFO - Starting model training and evaluation...
+2025-08-26 12:15:27,522 - config - INFO - Training random_forest...
+2025-08-26 12:15:29,334 - config - INFO - random_forest - CV R²: 0.9145 (±0.0832)
+2025-08-26 12:15:29,334 - config - INFO - random_forest - Val R²: 0.9786
+2025-08-26 12:15:29,335 - config - INFO - Training gradient_boosting...
+2025-08-26 12:15:30,447 - config - INFO - gradient_boosting - CV R²: 0.9419 (±0.0644)
+2025-08-26 12:15:30,447 - config - INFO - gradient_boosting - Val R²: 0.9910
+2025-08-26 12:15:30,447 - config - INFO - Training extra_trees...
+2025-08-26 12:15:31,601 - config - INFO - extra_trees - CV R²: 0.9377 (±0.0725)
+2025-08-26 12:15:31,601 - config - INFO - extra_trees - Val R²: 0.9910
+2025-08-26 12:15:31,601 - config - INFO - Training xgboost...
+2025-08-26 12:15:33,163 - config - INFO - xgboost - CV R²: 0.7532 (±0.3451)
+2025-08-26 12:15:33,163 - config - INFO - xgboost - Val R²: 0.9930
+2025-08-26 12:15:33,163 - config - INFO - Training ridge...
+2025-08-26 12:15:33,189 - config - INFO - ridge - CV R²: 0.9570 (±0.0516)
+2025-08-26 12:15:33,189 - config - INFO - ridge - Val R²: 0.9822
+2025-08-26 12:15:33,189 - config - INFO - Training lasso...
+2025-08-26 12:15:33,204 - config - INFO - lasso - CV R²: 0.9579 (±0.0503)
+2025-08-26 12:15:33,205 - config - INFO - lasso - Val R²: 0.9828
+2025-08-26 12:15:33,205 - config - INFO - Best model selected: xgboost
+2025-08-26 12:15:33,205 - config - INFO - Performing final evaluation on test set...
+2025-08-26 12:15:33,367 - config - INFO - === FINAL TEST RESULTS ===
+2025-08-26 12:15:33,367 - config - INFO - Test MAE: 7.7245
+2025-08-26 12:15:33,367 - config - INFO - Test MSE: 110.7166
+2025-08-26 12:15:33,367 - config - INFO - Test RMSE: 10.5222
+2025-08-26 12:15:33,367 - config - INFO - Test R2: 0.9944
+2025-08-26 12:15:33,367 - config - INFO - Test MAPE: 5.5466
+2025-08-26 12:15:33,367 - config - INFO - Saving model artifacts...
+2025-08-26 12:15:33,374 - config - INFO - Model artifacts saved successfully
+2025-08-26 12:15:33,374 - config - INFO - ML pipeline completed successfully!
+2025-08-26 12:15:33,375 - config - INFO - Generating comprehensive evaluation report...
+2025-08-26 12:15:33,376 - config - ERROR - Pipeline execution failed: 'charmap' codec can't encode characters in position 2-3: character maps to <undefined>
+2025-08-26 12:17:33,258 - config - INFO - Configuration initialized successfully
+2025-08-26 12:17:35,697 - config - INFO - Validating environment...
+2025-08-26 12:17:35,698 - config - INFO - Environment validation passed
+2025-08-26 12:17:35,698 - config - INFO - ============================================================
+2025-08-26 12:17:35,698 - config - INFO - STARTING CROP YIELD PREDICTION PIPELINE
+2025-08-26 12:17:35,698 - config - INFO - ============================================================
+2025-08-26 12:17:35,698 - config - INFO - Starting full ML pipeline execution...
+2025-08-26 12:17:35,698 - config - INFO - Loading and validating dataset...
+2025-08-26 12:17:35,709 - config - INFO - Loaded dataset with shape: (4547, 6)
+2025-08-26 12:17:35,709 - config - INFO - Starting comprehensive data validation...
+2025-08-26 12:17:35,710 - config - INFO - Dataset shape: (4547, 6)
+2025-08-26 12:17:35,713 - config - INFO - Memory usage: 1.09 MB
+2025-08-26 12:17:35,746 - config - INFO - Missing data analysis: 8544 total missing values
+2025-08-26 12:17:35,747 - config - WARNING - Columns with high missing data: ['Area', 'Yield']
+2025-08-26 12:17:35,769 - config - INFO - Data validation complete. Quality score: 0.90
+2025-08-26 12:17:35,770 - config - INFO - Validation report saved to reports/data_validation_report.txt
+2025-08-26 12:17:43,141 - config - INFO - Data quality dashboard saved
+2025-08-26 12:17:43,141 - config - INFO - Starting advanced data preprocessing...
+2025-08-26 12:17:43,386 - config - INFO - Applied crop-specific median imputation for Yield
+2025-08-26 12:17:43,582 - config - WARNING - Dropped 4272 rows with missing yield values
+2025-08-26 12:17:43,583 - config - WARNING - This represents 93.95% of the dataset
+2025-08-26 12:17:43,586 - config - INFO - Preprocessing complete. Final dataset shape: (275, 4)
+2025-08-26 12:17:43,587 - config - INFO - Creating train/validation/test splits...
+2025-08-26 12:17:43,593 - config - INFO - Train set: 165 samples
+2025-08-26 12:17:43,593 - config - INFO - Validation set: 55 samples
+2025-08-26 12:17:43,594 - config - INFO - Test set: 55 samples
+2025-08-26 12:17:43,600 - config - INFO - Starting model training and evaluation...
+2025-08-26 12:17:43,600 - config - INFO - Training random_forest...
+2025-08-26 12:17:45,364 - config - INFO - random_forest - CV R²: 0.9145 (±0.0832)
+2025-08-26 12:17:45,364 - config - INFO - random_forest - Val R²: 0.9786
+2025-08-26 12:17:45,364 - config - INFO - Training gradient_boosting...
+2025-08-26 12:17:46,484 - config - INFO - gradient_boosting - CV R²: 0.9419 (±0.0644)
+2025-08-26 12:17:46,484 - config - INFO - gradient_boosting - Val R²: 0.9910
+2025-08-26 12:17:46,484 - config - INFO - Training extra_trees...
+2025-08-26 12:17:47,628 - config - INFO - extra_trees - CV R²: 0.9377 (±0.0725)
+2025-08-26 12:17:47,629 - config - INFO - extra_trees - Val R²: 0.9910
+2025-08-26 12:17:47,629 - config - INFO - Training xgboost...
+2025-08-26 12:17:49,243 - config - INFO - xgboost - CV R²: 0.7532 (±0.3451)
+2025-08-26 12:17:49,243 - config - INFO - xgboost - Val R²: 0.9930
+2025-08-26 12:17:49,243 - config - INFO - Training ridge...
+2025-08-26 12:17:49,259 - config - INFO - ridge - CV R²: 0.9570 (±0.0516)
+2025-08-26 12:17:49,259 - config - INFO - ridge - Val R²: 0.9822
+2025-08-26 12:17:49,260 - config - INFO - Training lasso...
+2025-08-26 12:17:49,275 - config - INFO - lasso - CV R²: 0.9579 (±0.0503)
+2025-08-26 12:17:49,276 - config - INFO - lasso - Val R²: 0.9828
+2025-08-26 12:17:49,276 - config - INFO - Best model selected: xgboost
+2025-08-26 12:17:49,276 - config - INFO - Performing final evaluation on test set...
+2025-08-26 12:17:49,427 - config - INFO - === FINAL TEST RESULTS ===
+2025-08-26 12:17:49,427 - config - INFO - Test MAE: 7.7245
+2025-08-26 12:17:49,427 - config - INFO - Test MSE: 110.7166
+2025-08-26 12:17:49,427 - config - INFO - Test RMSE: 10.5222
+2025-08-26 12:17:49,427 - config - INFO - Test R2: 0.9944
+2025-08-26 12:17:49,427 - config - INFO - Test MAPE: 5.5466
+2025-08-26 12:17:49,427 - config - INFO - Saving model artifacts...
+2025-08-26 12:17:49,437 - config - INFO - Model artifacts saved successfully
+2025-08-26 12:17:49,437 - config - INFO - ML pipeline completed successfully!
+2025-08-26 12:17:49,438 - config - INFO - Generating comprehensive evaluation report...
+2025-08-26 12:17:49,440 - config - INFO - Comprehensive report saved to reports/model_evaluation_report.txt
+2025-08-26 12:17:49,440 - config - INFO - Creating model evaluation dashboard...
+2025-08-26 12:17:50,145 - config - ERROR - Pipeline execution failed: List of boxplot statistics and `positions` values must have same the length
+2025-08-26 12:17:50,153 - config - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\sudha\OneDrive\Desktop\CropYiedPrediction\main_pipeline.py", line 47, in main
+    visualizer.create_evaluation_dashboard()
+  File "C:\Users\sudha\OneDrive\Desktop\CropYiedPrediction\visualization.py", line 67, in create_evaluation_dashboard
+    self._plot_yield_by_crop(ax8)
+  File "C:\Users\sudha\OneDrive\Desktop\CropYiedPrediction\visualization.py", line 244, in _plot_yield_by_crop
+    sns.boxplot(data=df_subset, x='Crop', y='Yield', ax=ax)
+  File "C:\Users\sudha\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\seaborn\categorical.py", line 1634, in boxplot
+    p.plot_boxes(
+  File "C:\Users\sudha\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\seaborn\categorical.py", line 700, in plot_boxes
+    artists = ax.bxp(**boxplot_kws)
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sudha\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\matplotlib\_api\deprecation.py", line 453, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sudha\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\matplotlib\axes\_axes.py", line 4482, in bxp
+    raise ValueError(datashape_message.format("positions"))
+ValueError: List of boxplot statistics and `positions` values must have same the length
+
+2025-08-26 12:18:24,432 - config - INFO - Configuration initialized successfully
+2025-08-26 12:18:26,757 - config - INFO - Validating environment...
+2025-08-26 12:18:26,757 - config - INFO - Environment validation passed
+2025-08-26 12:18:26,757 - config - INFO - ============================================================
+2025-08-26 12:18:26,758 - config - INFO - STARTING CROP YIELD PREDICTION PIPELINE
+2025-08-26 12:18:26,758 - config - INFO - ============================================================
+2025-08-26 12:18:26,758 - config - INFO - Starting full ML pipeline execution...
+2025-08-26 12:18:26,758 - config - INFO - Loading and validating dataset...
+2025-08-26 12:18:26,766 - config - INFO - Loaded dataset with shape: (4547, 6)
+2025-08-26 12:18:26,767 - config - INFO - Starting comprehensive data validation...
+2025-08-26 12:18:26,767 - config - INFO - Dataset shape: (4547, 6)
+2025-08-26 12:18:26,769 - config - INFO - Memory usage: 1.09 MB
+2025-08-26 12:18:26,792 - config - INFO - Missing data analysis: 8544 total missing values
+2025-08-26 12:18:26,793 - config - WARNING - Columns with high missing data: ['Area', 'Yield']
+2025-08-26 12:18:26,810 - config - INFO - Data validation complete. Quality score: 0.90
+2025-08-26 12:18:26,812 - config - INFO - Validation report saved to reports/data_validation_report.txt
+2025-08-26 12:18:33,119 - config - INFO - Data quality dashboard saved
+2025-08-26 12:18:33,119 - config - INFO - Starting advanced data preprocessing...
+2025-08-26 12:18:33,335 - config - INFO - Applied crop-specific median imputation for Yield
+2025-08-26 12:18:33,534 - config - WARNING - Dropped 4272 rows with missing yield values
+2025-08-26 12:18:33,535 - config - WARNING - This represents 93.95% of the dataset
+2025-08-26 12:18:33,537 - config - INFO - Preprocessing complete. Final dataset shape: (275, 4)
+2025-08-26 12:18:33,537 - config - INFO - Creating train/validation/test splits...
+2025-08-26 12:18:33,541 - config - INFO - Train set: 165 samples
+2025-08-26 12:18:33,541 - config - INFO - Validation set: 55 samples
+2025-08-26 12:18:33,542 - config - INFO - Test set: 55 samples
+2025-08-26 12:18:33,545 - config - INFO - Starting model training and evaluation...
+2025-08-26 12:18:33,546 - config - INFO - Training random_forest...
+2025-08-26 12:18:35,354 - config - INFO - random_forest - CV R²: 0.9145 (±0.0832)
+2025-08-26 12:18:35,355 - config - INFO - random_forest - Val R²: 0.9786
+2025-08-26 12:18:35,355 - config - INFO - Training gradient_boosting...
+2025-08-26 12:18:36,489 - config - INFO - gradient_boosting - CV R²: 0.9419 (±0.0644)
+2025-08-26 12:18:36,490 - config - INFO - gradient_boosting - Val R²: 0.9910
+2025-08-26 12:18:36,490 - config - INFO - Training extra_trees...
+2025-08-26 12:18:37,639 - config - INFO - extra_trees - CV R²: 0.9377 (±0.0725)
+2025-08-26 12:18:37,639 - config - INFO - extra_trees - Val R²: 0.9910
+2025-08-26 12:18:37,639 - config - INFO - Training xgboost...
+2025-08-26 12:18:39,086 - config - INFO - xgboost - CV R²: 0.7532 (±0.3451)
+2025-08-26 12:18:39,086 - config - INFO - xgboost - Val R²: 0.9930
+2025-08-26 12:18:39,086 - config - INFO - Training ridge...
+2025-08-26 12:18:39,101 - config - INFO - ridge - CV R²: 0.9570 (±0.0516)
+2025-08-26 12:18:39,102 - config - INFO - ridge - Val R²: 0.9822
+2025-08-26 12:18:39,102 - config - INFO - Training lasso...
+2025-08-26 12:18:39,117 - config - INFO - lasso - CV R²: 0.9579 (±0.0503)
+2025-08-26 12:18:39,117 - config - INFO - lasso - Val R²: 0.9828
+2025-08-26 12:18:39,118 - config - INFO - Best model selected: xgboost
+2025-08-26 12:18:39,118 - config - INFO - Performing final evaluation on test set...
+2025-08-26 12:18:39,239 - config - INFO - === FINAL TEST RESULTS ===
+2025-08-26 12:18:39,239 - config - INFO - Test MAE: 7.7245
+2025-08-26 12:18:39,239 - config - INFO - Test MSE: 110.7166
+2025-08-26 12:18:39,239 - config - INFO - Test RMSE: 10.5222
+2025-08-26 12:18:39,239 - config - INFO - Test R2: 0.9944
+2025-08-26 12:18:39,239 - config - INFO - Test MAPE: 5.5466
+2025-08-26 12:18:39,240 - config - INFO - Saving model artifacts...
+2025-08-26 12:18:39,244 - config - INFO - Model artifacts saved successfully
+2025-08-26 12:18:39,244 - config - INFO - ML pipeline completed successfully!
+2025-08-26 12:18:39,245 - config - INFO - Generating comprehensive evaluation report...
+2025-08-26 12:18:39,246 - config - INFO - Comprehensive report saved to reports/model_evaluation_report.txt
+2025-08-26 12:18:39,246 - config - INFO - Creating model evaluation dashboard...
+2025-08-26 12:19:06,687 - config - INFO - Evaluation dashboard created successfully
+2025-08-26 12:19:06,688 - config - INFO - Creating feature analysis plots...
+2025-08-26 12:19:22,686 - config - INFO - Creating production monitoring plots...
+2025-08-26 12:19:33,080 - config - INFO - Saving individual analysis plots...
+2025-08-26 12:19:33,503 - config - INFO - Individual plots saved successfully
+2025-08-26 12:19:33,503 - config - INFO - ============================================================
+2025-08-26 12:19:33,503 - config - INFO - PIPELINE EXECUTION COMPLETED SUCCESSFULLY
+2025-08-26 12:19:33,503 - config - INFO - ============================================================
+2025-08-26 12:19:33,503 - config - INFO - Total execution time: 0:01:06.745851
+2025-08-26 12:19:33,503 - config - INFO - Final test R² score: 0.9944
+2025-08-26 12:19:33,503 - config - INFO - Final test MAE: 7.7245
+2025-08-26 12:19:33,503 - config - INFO - Model meets R² performance threshold
+2025-08-26 12:19:33,504 - config - INFO - Model meets MAE performance threshold
+2025-08-26 12:19:33,504 - config - INFO - Model shows consistent performance across CV and test sets
+2025-08-26 12:20:09,875 - config - INFO - Configuration initialized successfully
+2025-08-26 12:20:10,610 - config - INFO - Successfully made 1 predictions
+2025-08-26 12:20:10,615 - config - INFO - Successfully made 3 predictions

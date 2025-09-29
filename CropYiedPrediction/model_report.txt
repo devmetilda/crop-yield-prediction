@@ -1,0 +1,4 @@
+Model Analysis Report
+======================
+Mean Absolute Error: 3.03
+R² Score: 1.00

@@ -1,0 +1,26 @@
+DATA VALIDATION REPORT
+==================================================
+
+BASIC INFORMATION
+--------------------
+Dataset Shape: (4547, 6)
+Memory Usage: 1.09 MB
+Duplicate Rows: 0
+
+MISSING DATA ANALYSIS
+-------------------------
+Crop: 0.00%
+Year: 0.00%
+Production: 0.00%
+Area: 93.95%
+Yield: 93.95%
+Source: 0.00%
+
+OVERALL QUALITY SCORE
+-------------------------
+Quality Score: 0.90/1.00
+
+RECOMMENDATIONS
+---------------
+- Consider dropping columns with high missing data: ['Area', 'Yield']
+- Production has 9.2% outliers, consider investigation
